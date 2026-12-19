@@ -2,7 +2,8 @@
   "used_shorts": [
     "feat_01",
     "feat_02",
-    "feat_03"
+    "feat_03",
+    "feat_04"
   ],
   "used_longs": [],
   "uploads": [
@@ -32,6 +33,15 @@
       "drive_id": "1uJiEMe8gZzCWjdFK4FSyYbY5sTuTHNXH",
       "timestamp": "20261219_091736",
       "duration_s": 30.98
+    },
+    {
+      "id": "feat_04",
+      "mode": "short",
+      "title": "The Towel Hack That Wakes Up Dead Lats",
+      "youtube_id": "7RzWany3c9c",
+      "drive_id": "1cp-QSN_u1r1dgym8A89XA1b5n8BoRTvE",
+      "timestamp": "20261219_131448",
+      "duration_s": 28.84
     }
   ]
 }
