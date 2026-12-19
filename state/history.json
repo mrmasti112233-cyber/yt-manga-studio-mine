@@ -1,5 +1,17 @@
 {
-  "used_shorts": [],
+  "used_shorts": [
+    "feat_01"
+  ],
   "used_longs": [],
-  "uploads": []
+  "uploads": [
+    {
+      "id": "feat_01",
+      "mode": "short",
+      "title": "Why Your Pull-Ups Only Hit Your Biceps",
+      "youtube_id": "uW3suuNBpiI",
+      "drive_id": "1QTgITonkZTIaOZlFAeZvwTvdlmzTPv0G",
+      "timestamp": "20261219_083458",
+      "duration_s": 27.01
+    }
+  ]
 }
