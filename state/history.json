@@ -1,7 +1,8 @@
 {
   "used_shorts": [
     "feat_01",
-    "feat_02"
+    "feat_02",
+    "feat_03"
   ],
   "used_longs": [],
   "uploads": [
@@ -22,6 +23,15 @@
       "drive_id": "1W6qZZLeQcZEHUUdcM7JLletCQlrYAPej",
       "timestamp": "20261219_085002",
       "duration_s": 28.37
+    },
+    {
+      "id": "feat_03",
+      "mode": "short",
+      "title": "No Pull-Up Bar? Use Your Dining Table",
+      "youtube_id": "hw507y9mL10",
+      "drive_id": "1uJiEMe8gZzCWjdFK4FSyYbY5sTuTHNXH",
+      "timestamp": "20261219_091736",
+      "duration_s": 30.98
     }
   ]
 }
