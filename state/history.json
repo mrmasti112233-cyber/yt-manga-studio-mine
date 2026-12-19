@@ -1,6 +1,7 @@
 {
   "used_shorts": [
-    "feat_01"
+    "feat_01",
+    "feat_02"
   ],
   "used_longs": [],
   "uploads": [
@@ -12,6 +13,15 @@
       "drive_id": "1QTgITonkZTIaOZlFAeZvwTvdlmzTPv0G",
       "timestamp": "20261219_083458",
       "duration_s": 27.01
+    },
+    {
+      "id": "feat_02",
+      "mode": "short",
+      "title": "Stop Doing Wide-Grip Pull-Ups Like This",
+      "youtube_id": "uuH1lg3D0T8",
+      "drive_id": "1W6qZZLeQcZEHUUdcM7JLletCQlrYAPej",
+      "timestamp": "20261219_085002",
+      "duration_s": 28.37
     }
   ]
 }
