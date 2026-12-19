@@ -169,4 +169,19 @@ window.addEventListener('DOMContentLoaded', () => {
   bind('btnRunShort', () => dispatch('daily-shorts.yml', false));
   bind('btnRunLong', () => dispatch('bi-daily-long.yml', false));
   bind('btnDryRun', () => dispatch('daily-shorts.yml', true));
+
+  // Restore connection + saved config automatically after a page refresh.
+  if ($('repoInput').value && $('ghToken').value) {
+    (async () => {
+      try {
+        const info = await ghFetch('');
+        $('connPill').textContent = info.full_name;
+        $('connPill').classList.add('ok');
+        await loadStudio();
+        log(`Reconnected to ${info.full_name}`);
+      } catch (e) {
+        log(`Auto-connect skipped: ${e.message}`);
+      }
+    })();
+  }
 });
