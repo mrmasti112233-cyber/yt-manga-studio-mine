@@ -35,6 +35,8 @@ export type JobData = {
   audioFile: string;
   bgVideo?: string;
   bgVideoOpacity?: number;
+  bgImage?: string;
+  bgImageOpacity?: number;
   gsOverlay?: string;
   style?: {
     bg_primary?: string;
@@ -120,6 +122,13 @@ export const MinimalMangaVideo: React.FC<{ job: JobData; orientation: 'vertical'
           background: `radial-gradient(circle at 50% 48%, ${bgGlow} 0%, ${bgPrimary} 76%)`,
         }}
       />
+
+      {/* Optional User Background Image (PNG/JPG/WebP) */}
+      {job.bgImage ? (
+        <AbsoluteFill style={{ opacity: job.bgImageOpacity ?? 0.35 }}>
+          <Img src={staticFile(job.bgImage)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        </AbsoluteFill>
+      ) : null}
 
       {/* Optional User Looping Background Video */}
       {job.bgVideo ? (

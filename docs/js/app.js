@@ -80,6 +80,8 @@ async function loadStudio() {
   $('cfgName').value = currentStudio.channel?.name || 'YOUR CHANNEL';
   $('cfgVoice').value = currentStudio.voice?.voice_name || 'en-US-AndrewNeural';
   $('cfgBgVideo').value = currentStudio.assets?.background_video || '';
+  if ($('cfgBgImage')) $('cfgBgImage').value = currentStudio.assets?.background_image || '';
+  if ($('cfgBgImageOpacity')) $('cfgBgImageOpacity').value = String(currentStudio.assets?.background_image_opacity ?? 0.35);
   $('cfgGreenScreen').value = currentStudio.assets?.green_screen_overlay || '';
   $('cfgRed').value = currentStudio.style?.accent_target || '#E11D48';
   $('cfgGreen').value = currentStudio.style?.accent_cue || '#10B981';
@@ -95,6 +97,8 @@ async function saveStudio() {
   currentStudio.channel.privacy = $('cfgPrivacy').value;
   currentStudio.voice.voice_name = $('cfgVoice').value;
   currentStudio.assets.background_video = $('cfgBgVideo').value.trim();
+  if ($('cfgBgImage')) currentStudio.assets.background_image = $('cfgBgImage').value.trim();
+  if ($('cfgBgImageOpacity')) currentStudio.assets.background_image_opacity = Math.min(1, Math.max(0, Number($('cfgBgImageOpacity').value) || 0));
   currentStudio.assets.green_screen_overlay = $('cfgGreenScreen').value.trim();
   currentStudio.style.accent_target = $('cfgRed').value;
   currentStudio.style.accent_cue = $('cfgGreen').value;

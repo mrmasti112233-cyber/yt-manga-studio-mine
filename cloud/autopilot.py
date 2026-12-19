@@ -247,6 +247,8 @@ def main():
         "audioFile": vo_rel,
         "bgVideo": media["bg_video"],
         "bgVideoOpacity": studio.get("assets", {}).get("background_video_opacity", 0.35),
+        "bgImage": media.get("bg_image", ""),
+        "bgImageOpacity": studio.get("assets", {}).get("background_image_opacity", 0.35),
         "gsOverlay": media["gs_overlay"],
         "style": studio.get("style", {}),
         "video": studio.get("video", {}),

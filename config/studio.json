@@ -39,6 +39,8 @@
   "assets": {
     "background_video": "",
     "background_video_opacity": 0.35,
+    "background_image": "",
+    "background_image_opacity": 0.35,
     "green_screen_overlay": "",
     "green_screen_color": "0x00FF00",
     "green_screen_similarity": 0.28,

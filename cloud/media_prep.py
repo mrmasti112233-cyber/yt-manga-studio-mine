@@ -81,6 +81,17 @@ def prepare_public_assets(root: str, studio: dict) -> dict:
             shutil.copy2(bg_src, bg_dst)
             bg_public = f"assets/bg_video{ext}"
 
+    # 4b. Optional user background image (PNG/JPG/WebP)
+    bg_img_rel = (assets_cfg.get("background_image") or "").strip()
+    bg_img_public = ""
+    if bg_img_rel:
+        img_src = os.path.join(root, bg_img_rel)
+        if os.path.isfile(img_src):
+            ext = os.path.splitext(img_src)[1].lower()
+            img_dst = os.path.join(pub_assets, f"bg_image{ext}")
+            shutil.copy2(img_src, img_dst)
+            bg_img_public = f"assets/bg_image{ext}"
+
     # 5. Optional green-screen overlay (auto chroma-keyed via FFmpeg)
     gs_rel = (assets_cfg.get("green_screen_overlay") or "").strip()
     gs_public = ""
@@ -104,4 +115,4 @@ def prepare_public_assets(root: str, studio: dict) -> dict:
             except Exception as exc:
                 print(f"[media] Green-screen chroma key skipped: {exc}")
 
-    return {"panels": resolved_panels, "bg_video": bg_public, "gs_overlay": gs_public}
+    return {"panels": resolved_panels, "bg_video": bg_public, "bg_image": bg_img_public, "gs_overlay": gs_public}
