@@ -12,7 +12,7 @@ import edge_tts
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from image_gen import generate_unique_panel
+from image_gen import generate_unique_panel, pick_custom_panel
 from media_prep import prepare_public_assets
 from qa_verify import verify_mp4
 from router import generate_json
@@ -92,7 +92,7 @@ def build_script_with_ai(topic: dict, mode: str, studio: dict) -> dict:
     if isinstance(topic.get("scenes"), list) and len(topic["scenes"]) >= 3:
         print(f"[script] Using featured flagship script: {topic['id']} ({len(topic['scenes'])} scenes)")
         return topic
-    model = studio.get("ai", {}).get("gemini_model", "gemini-2.5-flash")
+    model = studio.get("ai", {}).get("gemini_model", "gemini-3.8-flash")
     if mode == "short":
         prompt = f"""Create a punchy 32-38 second minimalist manga-style fitness YouTube Short script for: "{topic['title']}".
 Return ONLY strict JSON matching:
@@ -189,7 +189,7 @@ def map_scenes_to_word_times(scenes: list, words: list, total_dur: float, panels
         fallback_panel = panels.get(tpl) or panels.get("back_lats") or "assets/back_lats.svg"
         # Generate a fresh unique AI manga panel for every non-blueprint scene (never repeats!)
         if sc.get("blueprint"):
-            chosen_panel = fallback_panel
+            chosen_panel = pick_custom_panel(ROOT, sc, idx, assets_cfg, fallback_panel) if assets_cfg.get("panel_rotation", True) else fallback_panel
         else:
             chosen_panel = generate_unique_panel(
                 ROOT, sc, idx, topic_title, orientation, assets_cfg, pub_assets_dir, fallback_panel, img_hist_path
@@ -249,6 +249,8 @@ def main():
         "bgVideoOpacity": studio.get("assets", {}).get("background_video_opacity", 0.35),
         "bgImage": media.get("bg_image", ""),
         "bgImageOpacity": studio.get("assets", {}).get("background_image_opacity", 0.35),
+        "bgMusic": studio.get("assets", {}).get("bg_music", ""),
+        "elementOverlay": studio.get("assets", {}).get("element_overlay", ""),
         "gsOverlay": media["gs_overlay"],
         "style": studio.get("style", {}),
         "video": studio.get("video", {}),

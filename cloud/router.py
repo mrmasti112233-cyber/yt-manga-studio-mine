@@ -25,7 +25,7 @@ def _extract_json(text: str):
         raise
 
 
-def call_gemini(prompt: str, key: str, model: str = "gemini-2.5-flash") -> str:
+def call_gemini(prompt: str, key: str, model: str = "gemini-3.8-flash") -> str:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
@@ -53,7 +53,7 @@ def call_openai_compat(prompt: str, key: str, base_url: str, model: str) -> str:
     return r.json()["choices"][0]["message"]["content"]
 
 
-def generate_json(prompt: str, gemini_model: str = "gemini-2.5-flash"):
+def generate_json(prompt: str, gemini_model: str = "gemini-3.8-flash"):
     """Try configured API keys in failover order; return parsed dict or None."""
     providers = [
         ("GEMINI_KEYS", lambda k: call_gemini(prompt, k, gemini_model)),

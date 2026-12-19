@@ -15,8 +15,8 @@
     "accent_target": "#E11D48",
     "accent_cue": "#10B981",
     "accent_muted": "#94A3B8",
-    "font_display": "Impact, 'Arial Black', sans-serif",
-    "font_body": "Inter, system-ui, -apple-system, sans-serif",
+    "font_display": "'BLAZTER', Impact, 'Arial Black', sans-serif",
+    "font_body": "'Mont', Inter, system-ui, sans-serif",
     "caption_words_per_chunk": 3
   },
   "voice": {
@@ -39,20 +39,27 @@
   "assets": {
     "background_video": "",
     "background_video_opacity": 0.35,
-    "background_image": "",
-    "background_image_opacity": 0.35,
+    "background_image": "assets/backgrounds/bg.jpg",
+    "background_image_opacity": 0.22,
+    "bg_music": "audio/bg_music.mp3",
+    "element_overlay": "",
     "green_screen_overlay": "",
     "green_screen_color": "0x00FF00",
     "green_screen_similarity": 0.28,
     "green_screen_blend": 0.08,
     "generate_new_images": true,
     "free_image_fallback": true,
+    "panel_source": "custom_first",
+    "panel_rotation": true,
     "style_examples_dir": "assets/examples",
+    "style_examples_max": 3,
+    "custom_panels_dir": "assets/panels",
+    "style_brief": "Cinematic dark-gym anime/manga fitness art: hyper-detailed muscular athletic bodybuilder with bold black ink linework, heavy crosshatching and dramatic rim lighting; highlight only the worked muscle group in vivid crimson red #E11D48 against near-black purple shadows; clean single-subject composition, no text or logos",
     "panel_fallback": "svg"
   },
   "ai": {
     "primary_provider": "gemini",
-    "gemini_model": "gemini-2.5-flash",
+    "gemini_model": "gemini-3.8-flash",
     "fallback_order": ["gemini", "groq", "openrouter", "openai"]
   }
 }

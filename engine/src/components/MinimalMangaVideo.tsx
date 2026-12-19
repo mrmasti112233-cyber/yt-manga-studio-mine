@@ -12,6 +12,17 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
+import { loadFont } from '@remotion/fonts';
+
+const FONT_FILES: { family: string; file: string }[] = [
+  { family: 'BLAZTER', file: 'assets/fonts/BLAZTER.ttf' },
+  { family: 'BOLTON', file: 'assets/fonts/BOLTON.ttf' },
+  { family: 'YESTER', file: 'assets/fonts/YESTER.ttf' },
+  { family: 'Mont', file: 'assets/fonts/Mont-HeavyDEMO.otf' },
+];
+FONT_FILES.forEach(({ family, file }) => {
+  loadFont({ family, url: staticFile(file), display: 'swap' }).catch(() => undefined);
+});
 
 export type WordItem = { text: string; start: number; end: number };
 export type SceneItem = {
@@ -37,6 +48,8 @@ export type JobData = {
   bgVideoOpacity?: number;
   bgImage?: string;
   bgImageOpacity?: number;
+  bgMusic?: string;
+  elementOverlay?: string;
   gsOverlay?: string;
   style?: {
     bg_primary?: string;
@@ -45,6 +58,8 @@ export type JobData = {
     accent_target?: string;
     accent_cue?: string;
     accent_muted?: string;
+    font_display?: string;
+    font_body?: string;
   };
   video?: {
     fps?: number;
@@ -75,6 +90,8 @@ export const MinimalMangaVideo: React.FC<{ job: JobData; orientation: 'vertical'
   const accentRed = job.style?.accent_target || '#E11D48';
   const accentGreen = job.style?.accent_cue || '#10B981';
   const accentMuted = job.style?.accent_muted || '#94A3B8';
+  const fontDisplay = job.style?.font_display || 'Impact, "Arial Black", sans-serif';
+  const fontBody = job.style?.font_body || 'Inter, system-ui, sans-serif';
 
   const sceneIdx = job.scenes.findIndex((s, i) => (i === job.scenes.length - 1 ? t >= s.start : t >= s.start && t < s.end));
   const scene = job.scenes[Math.max(0, sceneIdx)] || job.scenes[0];
@@ -146,6 +163,13 @@ export const MinimalMangaVideo: React.FC<{ job: JobData; orientation: 'vertical'
           backgroundSize: '84px 84px',
         }}
       />
+
+      {/* Optional user element artwork (subtle accent) */}
+      {job.elementOverlay ? (
+        <div style={{ position: 'absolute', top: isV ? 360 : 120, right: isV ? 70 : 110, width: 170, height: 170, opacity: 0.22, zIndex: 6, pointerEvents: 'none' }}>
+          <Img src={staticFile(job.elementOverlay)} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+        </div>
+      ) : null}
 
       {/* Main Layout: Vertical (9:16) vs Horizontal (16:9) */}
       <AbsoluteFill
@@ -222,7 +246,7 @@ export const MinimalMangaVideo: React.FC<{ job: JobData; orientation: 'vertical'
             ) : null}
 
             {scene.overlay === 'elbows_45' ? (
-              <div style={{ position: 'absolute', top: 24, left: 24, border: `2px solid ${accentGreen}`, background: 'rgba(6,6,10,0.88)', borderRadius: 16, padding: '10px 20px', fontFamily: 'Impact, sans-serif', fontSize: 42, color: accentGreen }}>
+              <div style={{ position: 'absolute', top: 24, left: 24, border: `2px solid ${accentGreen}`, background: 'rgba(6,6,10,0.88)', borderRadius: 16, padding: '10px 20px', fontFamily: fontDisplay, fontSize: 42, color: accentGreen }}>
                 45°
               </div>
             ) : null}
@@ -254,7 +278,7 @@ export const MinimalMangaVideo: React.FC<{ job: JobData; orientation: 'vertical'
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  fontFamily: 'Impact, "Arial Black", sans-serif',
+                  fontFamily: fontDisplay,
                   fontSize: 44,
                   color: accentGreen,
                 }}
@@ -276,10 +300,10 @@ export const MinimalMangaVideo: React.FC<{ job: JobData; orientation: 'vertical'
               opacity: enter,
             }}
           >
-            <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: 18, letterSpacing: 4, color: accentGreen, fontWeight: 700, marginBottom: 8 }}>
+            <div style={{ fontFamily: fontBody, fontSize: 18, letterSpacing: 4, color: accentGreen, fontWeight: 700, marginBottom: 8 }}>
               SAVE THIS BLUEPRINT
             </div>
-            <div style={{ fontFamily: 'Impact, "Arial Black", sans-serif', fontSize: isV ? 50 : 46, color: textPrimary, letterSpacing: 1.5, marginBottom: 28 }}>
+            <div style={{ fontFamily: fontDisplay, fontSize: isV ? 50 : 46, color: textPrimary, letterSpacing: 1.5, marginBottom: 28 }}>
               {job.title.toUpperCase()}
             </div>
             {job.scenes.filter((s) => !s.blueprint).slice(0, 4).map((s, idx) => (
@@ -295,7 +319,7 @@ export const MinimalMangaVideo: React.FC<{ job: JobData; orientation: 'vertical'
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
                   <span style={{ fontFamily: 'monospace', fontSize: 22, color: accentGreen }}>0{idx + 1}</span>
-                  <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: 24, fontWeight: 700, color: textPrimary }}>
+                  <span style={{ fontFamily: fontBody, fontSize: 24, fontWeight: 700, color: textPrimary }}>
                     {s.headline}
                   </span>
                 </div>
@@ -326,7 +350,7 @@ export const MinimalMangaVideo: React.FC<{ job: JobData; orientation: 'vertical'
             </div>
             <div
               style={{
-                fontFamily: 'Impact, "Arial Black", sans-serif',
+                fontFamily: fontDisplay,
                 fontSize: 78,
                 lineHeight: 1.0,
                 color: headColor,
@@ -409,7 +433,7 @@ export const MinimalMangaVideo: React.FC<{ job: JobData; orientation: 'vertical'
           </div>
           <div
             style={{
-              fontFamily: 'Impact, "Arial Black", sans-serif',
+              fontFamily: fontDisplay,
               fontSize: 64,
               lineHeight: 1.0,
               color: headColor,
@@ -447,7 +471,7 @@ export const MinimalMangaVideo: React.FC<{ job: JobData; orientation: 'vertical'
               <span
                 key={`${w.start}-${i}`}
                 style={{
-                  fontFamily: 'Impact, "Arial Black", sans-serif',
+                  fontFamily: fontDisplay,
                   fontSize: isV ? 68 : 48,
                   textTransform: 'uppercase',
                   letterSpacing: 2,
@@ -491,7 +515,7 @@ export const MinimalMangaVideo: React.FC<{ job: JobData; orientation: 'vertical'
       {/* Audio Tracks */}
       {job.audioFile ? <Audio src={staticFile(job.audioFile)} volume={1.0} /> : null}
       <Loop durationInFrames={fps * 36}>
-        <Audio src={staticFile('audio/bg_beat.wav')} volume={job.video?.bg_music_volume ?? 0.16} />
+        <Audio src={staticFile(job.bgMusic || 'audio/bg_beat.wav')} volume={job.video?.bg_music_volume ?? 0.16} />
       </Loop>
       {job.scenes.map((s, idx) =>
         idx > 0 ? (

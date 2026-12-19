@@ -39,9 +39,12 @@ def _split_keys(env_name: str):
     return [k.strip() for k in re.split(r"[\n,;]+", os.environ.get(env_name, "")) if k.strip()]
 
 
-def _load_style_examples(root: str, max_refs: int = 2) -> list:
-    """Load optional user reference images from assets/examples/ as base64 inline parts."""
-    ex_dir = os.path.join(root, "assets", "examples")
+def _load_style_examples(root: str, max_refs: int = 2, ex_dir: str = "") -> list:
+    """Load optional user reference images as base64 inline parts for Gemini image generation."""
+    if not ex_dir:
+        ex_dir = os.path.join(root, "assets", "examples")
+    elif not os.path.isabs(ex_dir):
+        ex_dir = os.path.join(root, ex_dir)
     if not os.path.isdir(ex_dir):
         return []
     refs = []
@@ -63,7 +66,41 @@ def _load_style_examples(root: str, max_refs: int = 2) -> list:
     return refs
 
 
-def _build_unique_prompt(scene: dict, topic_title: str, orientation: str, used_hashes: set, scene_idx: int) -> tuple:
+def _custom_panel_pool(root: str, assets_cfg: dict) -> list:
+    """Return all user character images available as real manga panels."""
+    d = assets_cfg.get("custom_panels_dir", "assets/panels")
+    panel_dir = d if os.path.isabs(d) else os.path.join(root, d)
+    if not os.path.isdir(panel_dir):
+        return []
+    prefix = "" if os.path.isabs(d) else d.rstrip("/\\") + "/"
+    return [
+        prefix + f
+        for f in sorted(os.listdir(panel_dir))
+        if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp", ".svg"))
+    ]
+
+
+def pick_custom_panel(root: str, scene: dict, scene_idx: int, assets_cfg: dict, fallback_panel: str) -> str:
+    """Pick the user's own image that best matches a scene, rotating through the full library."""
+    pool = _custom_panel_pool(root, assets_cfg)
+    if not pool:
+        return fallback_panel
+    haystack = " ".join(
+        str(scene.get(k, "")) for k in ("template", "headline", "imagePrompt", "badge")
+    ).lower()
+    keys = [k for k in re.findall(r"[a-z]{3,}", haystack) if k not in {"the", "and", "for", "with", "from", "this", "that"}]
+    best, best_score = None, 0
+    for p in pool:
+        name = os.path.splitext(os.path.basename(p))[0].lower()
+        score = sum(1 for k in keys if k in name or name in k)
+        if score > best_score:
+            best, best_score = p, score
+    if best:
+        return best
+    return pool[scene_idx % len(pool)]
+
+
+def _build_unique_prompt(scene: dict, topic_title: str, orientation: str, used_hashes: set, scene_idx: int, style_brief: str = "") -> tuple:
     custom = (scene.get("imagePrompt") or "").strip()
     action = custom if custom else f"{topic_title} — {scene.get('headline', '')} ({scene.get('template', 'back_lats').replace('_', ' ')})"
     aspect = "vertical 9:16 framing with clean empty margins top and bottom for captions" if orientation == "vertical" else "horizontal 16:9 widescreen framing, subject cleanly positioned left-of-center"
@@ -81,7 +118,8 @@ def _build_unique_prompt(scene: dict, topic_title: str, orientation: str, used_h
         sig = hashlib.sha256(f"{action}|{seed}".encode("utf-8")).hexdigest()[:12]
 
     cue_color = "vivid emerald green subtle directional energy cue" if scene.get("headlineColor") == "green" else "flat crimson red (#E11D48) warning muscle highlight"
-    prompt = f"{STYLE_BASE} Framing: {aspect}. Camera: {angle}. Accent cue: {cue_color}. Scene subject: {action}."
+    brief = f"Style to match exactly: {style_brief}. " if style_brief else ""
+    prompt = f"{STYLE_BASE} {brief}Framing: {aspect}. Camera: {angle}. Accent cue: {cue_color}. Scene subject: {action}."
     return prompt, seed, sig
 
 
@@ -91,8 +129,9 @@ def _try_gemini_image(prompt: str, refs: list, out_path: str) -> bool:
         return False
 
     models = [
+        "gemini-3-pro-image-preview",
+        "gemini-3.1-flash-image-preview",
         "gemini-2.5-flash-image",
-        "gemini-2.0-flash-exp-image-generation",
     ]
     for model in models:
         for key in keys:
@@ -162,11 +201,22 @@ def generate_unique_panel(
             pass
     used_set = set(hist.get("used_hashes", []))
 
+    panel_source = (assets_cfg.get("panel_source") or "ai_first").lower()
+    style_brief = (assets_cfg.get("style_brief") or "").strip()
+    max_refs = int(assets_cfg.get("style_examples_max", 2) or 2)
+    examples_dir = assets_cfg.get("style_examples_dir", "assets/examples")
+
+    # Real user images mode: always use the user's own artwork as panels.
+    if panel_source in ("custom_first", "custom", "user"):
+        chosen = pick_custom_panel(root, scene, scene_idx, assets_cfg, fallback_panel)
+        print(f"[img] Using user asset panel -> {chosen}")
+        return chosen
+
     if not use_ai:
         return fallback_panel
 
-    refs = _load_style_examples(root)
-    prompt, seed, sig = _build_unique_prompt(scene, topic_title, orientation, used_set, scene_idx)
+    refs = _load_style_examples(root, max_refs, examples_dir)
+    prompt, seed, sig = _build_unique_prompt(scene, topic_title, orientation, used_set, scene_idx, style_brief)
     out_name = f"gen_s{scene_idx}_{sig}.png"
     out_abs = os.path.join(pub_assets_dir, out_name)
 
@@ -176,6 +226,12 @@ def generate_unique_panel(
         ok, source = True, "gemini"
     elif use_free and _try_pollinations_flux(prompt, seed, orientation, out_abs):
         ok, source = True, "pollinations_flux"
+
+    if not ok and assets_cfg.get("panel_rotation", True):
+        chosen = pick_custom_panel(root, scene, scene_idx, assets_cfg, fallback_panel)
+        if chosen != fallback_panel:
+            print(f"[img] AI unavailable, using user asset panel -> {chosen}")
+            return chosen
 
     if ok:
         hist.setdefault("used_hashes", []).append(sig)

@@ -91,6 +91,29 @@
             <input id="cfgBgImageOpacity" type="number" min="0" max="1" step="0.05" value="0.35" />
           </div>
         </div>
+        <div class="row">
+          <div>
+            <label>Panel Source</label>
+            <select id="cfgPanelSource">
+              <option value="ai_first">New AI panels in your style (Gemini)</option>
+              <option value="custom_first">Only my Character images</option>
+            </select>
+          </div>
+          <div>
+            <label>Background Music <span class="hint">.mp3/.wav</span></label>
+            <input id="cfgBgMusic" placeholder="assets/audio/bg_music.mp3" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Display Font <span class="hint">CSS font stack</span></label>
+            <input id="cfgFontDisplay" placeholder="'BLAZTER', Impact, sans-serif" />
+          </div>
+          <div>
+            <label>Art Style Brief <span class="hint">for new AI panels</span></label>
+            <input id="cfgStyleBrief" placeholder="anime muscular gym art, crimson highlights" />
+          </div>
+        </div>
         <div class="row three">
           <div>
             <label>Target Color</label>

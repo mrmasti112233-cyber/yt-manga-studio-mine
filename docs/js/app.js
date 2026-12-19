@@ -82,6 +82,10 @@ async function loadStudio() {
   $('cfgBgVideo').value = currentStudio.assets?.background_video || '';
   if ($('cfgBgImage')) $('cfgBgImage').value = currentStudio.assets?.background_image || '';
   if ($('cfgBgImageOpacity')) $('cfgBgImageOpacity').value = String(currentStudio.assets?.background_image_opacity ?? 0.35);
+  if ($('cfgBgMusic')) $('cfgBgMusic').value = currentStudio.assets?.bg_music || '';
+  if ($('cfgPanelSource')) $('cfgPanelSource').value = currentStudio.assets?.panel_source || 'ai_first';
+  if ($('cfgFontDisplay')) $('cfgFontDisplay').value = currentStudio.style?.font_display || '';
+  if ($('cfgStyleBrief')) $('cfgStyleBrief').value = currentStudio.assets?.style_brief || '';
   $('cfgGreenScreen').value = currentStudio.assets?.green_screen_overlay || '';
   $('cfgRed').value = currentStudio.style?.accent_target || '#E11D48';
   $('cfgGreen').value = currentStudio.style?.accent_cue || '#10B981';
@@ -99,6 +103,10 @@ async function saveStudio() {
   currentStudio.assets.background_video = $('cfgBgVideo').value.trim();
   if ($('cfgBgImage')) currentStudio.assets.background_image = $('cfgBgImage').value.trim();
   if ($('cfgBgImageOpacity')) currentStudio.assets.background_image_opacity = Math.min(1, Math.max(0, Number($('cfgBgImageOpacity').value) || 0));
+  if ($('cfgBgMusic')) currentStudio.assets.bg_music = $('cfgBgMusic').value.trim();
+  if ($('cfgPanelSource')) currentStudio.assets.panel_source = $('cfgPanelSource').value;
+  if ($('cfgFontDisplay')) currentStudio.style.font_display = $('cfgFontDisplay').value.trim() || "'BLAZTER', Impact, sans-serif";
+  if ($('cfgStyleBrief')) currentStudio.assets.style_brief = $('cfgStyleBrief').value.trim();
   currentStudio.assets.green_screen_overlay = $('cfgGreenScreen').value.trim();
   currentStudio.style.accent_target = $('cfgRed').value;
   currentStudio.style.accent_cue = $('cfgGreen').value;

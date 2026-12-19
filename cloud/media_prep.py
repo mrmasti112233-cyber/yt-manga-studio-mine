@@ -50,6 +50,25 @@ def prepare_public_assets(root: str, studio: dict) -> dict:
             if fname.lower().endswith((".wav", ".mp3", ".m4a")):
                 shutil.copy2(os.path.join(src_audio, fname), os.path.join(pub_audio, fname))
 
+    # 1b. Custom fonts -> public/assets/fonts
+    src_fonts = os.path.join(root, "assets", "fonts")
+    if os.path.isdir(src_fonts):
+        pub_fonts = os.path.join(pub_assets, "fonts")
+        os.makedirs(pub_fonts, exist_ok=True)
+        for fname in os.listdir(src_fonts):
+            if fname.lower().endswith((".ttf", ".otf", ".woff", ".woff2")):
+                shutil.copy2(os.path.join(src_fonts, fname), os.path.join(pub_fonts, fname))
+
+    # 1c. Style-reference and element artwork -> public/assets (for optional overlays)
+    for folder in ("elements",):
+        src_folder = os.path.join(root, "assets", folder)
+        if os.path.isdir(src_folder):
+            pub_folder = os.path.join(pub_assets, folder)
+            os.makedirs(pub_folder, exist_ok=True)
+            for fname in os.listdir(src_folder):
+                if fname.lower().endswith((".png", ".jpg", ".jpeg", ".webp", ".svg")):
+                    shutil.copy2(os.path.join(src_folder, fname), os.path.join(pub_folder, fname))
+
     # 2. Templates (SVG defaults)
     tpl_dir = os.path.join(root, "assets", "templates")
     panel_dir = os.path.join(root, "assets", "panels")
@@ -66,6 +85,10 @@ def prepare_public_assets(root: str, studio: dict) -> dict:
         for fname in os.listdir(panel_dir):
             if fname.lower().endswith((".png", ".jpg", ".jpeg", ".webp", ".svg")):
                 key = os.path.splitext(fname)[0]
+                # Keep the original folder layout so pick_custom_panel() paths resolve in Remotion.
+                pub_panel_dir = os.path.join(pub_assets, "panels")
+                os.makedirs(pub_panel_dir, exist_ok=True)
+                shutil.copy2(os.path.join(panel_dir, fname), os.path.join(pub_panel_dir, fname))
                 shutil.copy2(os.path.join(panel_dir, fname), os.path.join(pub_assets, f"panel_{fname}"))
                 resolved_panels[key] = f"assets/panel_{fname}"
 
