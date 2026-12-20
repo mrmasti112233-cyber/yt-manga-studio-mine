@@ -4,7 +4,8 @@
     "feat_02",
     "feat_03",
     "feat_04",
-    "feat_05"
+    "feat_05",
+    "s001"
   ],
   "used_longs": [],
   "uploads": [
@@ -52,6 +53,15 @@
       "drive_id": "1k7IX5iLfiIe-vLSTsrnRGY-C600nDAZO",
       "timestamp": "20261220_060331",
       "duration_s": 35.29
+    },
+    {
+      "id": "s001",
+      "mode": "short",
+      "title": "Why Your Lats Never Grow From Rows",
+      "youtube_id": "NdeUdIQRMp8",
+      "drive_id": "17yMb1SITFqK8IiKOmhfYGBFcebI1AEy5",
+      "timestamp": "20261220_131941",
+      "duration_s": 23.02
     }
   ]
 }
