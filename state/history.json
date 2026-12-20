@@ -3,7 +3,8 @@
     "feat_01",
     "feat_02",
     "feat_03",
-    "feat_04"
+    "feat_04",
+    "feat_05"
   ],
   "used_longs": [],
   "uploads": [
@@ -42,6 +43,15 @@
       "drive_id": "1cp-QSN_u1r1dgym8A89XA1b5n8BoRTvE",
       "timestamp": "20261219_131448",
       "duration_s": 28.84
+    },
+    {
+      "id": "feat_05",
+      "mode": "short",
+      "title": "3-Move Home Lat Blueprint (Zero Gym)",
+      "youtube_id": "vYXn-tKT75A",
+      "drive_id": "1k7IX5iLfiIe-vLSTsrnRGY-C600nDAZO",
+      "timestamp": "20261220_060331",
+      "duration_s": 35.29
     }
   ]
 }
