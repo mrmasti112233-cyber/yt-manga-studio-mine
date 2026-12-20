@@ -1,4 +1,23 @@
 {
-  "last_checked": null,
-  "healthy": {}
+  "last_checked": "2026-12-20T06:37:31.999510Z",
+  "healthy": {
+    "gemini": {
+      "configured": true,
+      "count": 1,
+      "ok": false,
+      "error": "HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45)"
+    },
+    "groq": {
+      "configured": false,
+      "ok": false
+    },
+    "openrouter": {
+      "configured": false,
+      "ok": false
+    },
+    "openai": {
+      "configured": false,
+      "ok": false
+    }
+  }
 }
