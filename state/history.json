@@ -8,7 +8,9 @@
     "s001",
     "s002"
   ],
-  "used_longs": [],
+  "used_longs": [
+    "l001"
+  ],
   "uploads": [
     {
       "id": "feat_01",
@@ -72,6 +74,15 @@
       "drive_id": "1JzmrqWNTSIFDKtQO0V416LlI_O86R0dB",
       "timestamp": "20261221_062756",
       "duration_s": 24.0
+    },
+    {
+      "id": "l001",
+      "mode": "long",
+      "title": "Lats Simplified at Home: Complete 3-Move V-Taper Guide",
+      "youtube_id": "v0GlMymn954",
+      "drive_id": "1zjU8YSmNjRme8fOu3iSIrnNfrUANTOtD",
+      "timestamp": "20261221_081943",
+      "duration_s": 107.82
     }
   ]
 }
