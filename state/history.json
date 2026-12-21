@@ -5,7 +5,8 @@
     "feat_03",
     "feat_04",
     "feat_05",
-    "s001"
+    "s001",
+    "s002"
   ],
   "used_longs": [],
   "uploads": [
@@ -62,6 +63,15 @@
       "drive_id": "17yMb1SITFqK8IiKOmhfYGBFcebI1AEy5",
       "timestamp": "20261220_131941",
       "duration_s": 23.02
+    },
+    {
+      "id": "s002",
+      "mode": "short",
+      "title": "The 2-Second Scapular Rule Before Every Pull-Up",
+      "youtube_id": "bvnfT5BQ0Q0",
+      "drive_id": "1JzmrqWNTSIFDKtQO0V416LlI_O86R0dB",
+      "timestamp": "20261221_062756",
+      "duration_s": 24.0
     }
   ]
 }
