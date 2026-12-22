@@ -6,7 +6,8 @@
     "feat_04",
     "feat_05",
     "s001",
-    "s002"
+    "s002",
+    "s003"
   ],
   "used_longs": [
     "l001"
@@ -83,6 +84,15 @@
       "drive_id": "1zjU8YSmNjRme8fOu3iSIrnNfrUANTOtD",
       "timestamp": "20261221_081943",
       "duration_s": 107.82
+    },
+    {
+      "id": "s003",
+      "mode": "short",
+      "title": "No Pull-Up Bar? Use Your Dining Table",
+      "youtube_id": "qwBBouGuhpw",
+      "drive_id": "19py5r_xIAoJL38Fxq-Tzm02foQ96M-kQ",
+      "timestamp": "20261222_062011",
+      "duration_s": 23.64
     }
   ]
 }
