@@ -8,7 +8,8 @@
     "s001",
     "s002",
     "s003",
-    "s004"
+    "s004",
+    "s005"
   ],
   "used_longs": [
     "l001",
@@ -113,6 +114,15 @@
       "drive_id": "1-YrRgvguo8O4QfYkkdSrY5wp0G0INW0d",
       "timestamp": "20261223_075834",
       "duration_s": 107.52
+    },
+    {
+      "id": "s005",
+      "mode": "short",
+      "title": "3-Move Home Lat Blueprint (Zero Gym)",
+      "youtube_id": "JdImMa_Un2I",
+      "drive_id": "1s9ieNVotdj-zxNpY-I7jWUdzpKx_CElt",
+      "timestamp": "20261223_133020",
+      "duration_s": 23.55
     }
   ]
 }
