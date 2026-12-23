@@ -7,7 +7,8 @@
     "feat_05",
     "s001",
     "s002",
-    "s003"
+    "s003",
+    "s004"
   ],
   "used_longs": [
     "l001"
@@ -93,6 +94,15 @@
       "drive_id": "19py5r_xIAoJL38Fxq-Tzm02foQ96M-kQ",
       "timestamp": "20261222_062011",
       "duration_s": 23.64
+    },
+    {
+      "id": "s004",
+      "mode": "short",
+      "title": "The Towel Hack That Wakes Up Dead Lats",
+      "youtube_id": "p2WIXQ-zOck",
+      "drive_id": "1nnXiY2_00yOyWDXJx5kEFmhfoqiCsAd4",
+      "timestamp": "20261223_062051",
+      "duration_s": 23.25
     }
   ]
 }
