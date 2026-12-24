@@ -10,7 +10,8 @@
     "s003",
     "s004",
     "s005",
-    "s006"
+    "s006",
+    "s007"
   ],
   "used_longs": [
     "l001",
@@ -133,6 +134,15 @@
       "drive_id": "18VKmSeSP9Bicvv9iVfilq_25zKzbbcTf",
       "timestamp": "20261224_062116",
       "duration_s": 23.28
+    },
+    {
+      "id": "s007",
+      "mode": "short",
+      "title": "Inverted Row Mistake: Why Hip Sag Kills Gains",
+      "youtube_id": "3XSQCY70his",
+      "drive_id": "13U31gA20guj086dx2MU8tQ07V-1Drmhc",
+      "timestamp": "20261224_133017",
+      "duration_s": 24.24
     }
   ]
 }
