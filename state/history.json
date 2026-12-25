@@ -11,7 +11,8 @@
     "s004",
     "s005",
     "s006",
-    "s007"
+    "s007",
+    "s008"
   ],
   "used_longs": [
     "l001",
@@ -143,6 +144,15 @@
       "drive_id": "13U31gA20guj086dx2MU8tQ07V-1Drmhc",
       "timestamp": "20261224_133017",
       "duration_s": 24.24
+    },
+    {
+      "id": "s008",
+      "mode": "short",
+      "title": "Width vs Thickness: Train the Right Angle",
+      "youtube_id": "NAbe99oAxBQ",
+      "drive_id": "1QT8FcLItyneujXzpezucL5s-hhXYv_up",
+      "timestamp": "20261225_062257",
+      "duration_s": 23.79
     }
   ]
 }
